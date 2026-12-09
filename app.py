@@ -22,8 +22,9 @@ SYSTEM_PROMPT = (
 
 def ask_model(model_name, prompt, key):
     try:
+        url = "https://" + "api.vsegpt.ru" + "/v1"
         client = OpenAI(
-            base_url="https://vsegpt.ru",
+            base_url=url,
             api_key=key.strip(),
         )
         response = client.chat.completions.create(
