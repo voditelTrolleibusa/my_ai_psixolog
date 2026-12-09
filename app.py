@@ -7,14 +7,13 @@ st.title("🧠 Консилиум ИИ-психологов")
 
 with st.sidebar:
     st.header("Настройки")
-    api_key = st.text_input("OpenRouter API Key:", type="password")
-    st.markdown("[Получить ключ на OpenRouter](https://openrouter.ai)")
+    api_key = st.text_input("VseGPT API Key:", type="password")
     
     st.divider()
     st.write("Модели для консилиума:")
     model_1 = st.text_input("Психолог 1 (Gemini)", value="google/gemini-2.5-flash")
     model_2 = st.text_input("Психолог 2 (GPT)", value="openai/gpt-4o-mini")
-    model_3 = st.text_input("Психолог 3 (Claude)", value="anthropic/claude-3.5-haiku")
+    model_3 = st.text_input("Психолог 3 (DeepSeek)", value="deepseek/deepseek-chat")
 
 SYSTEM_PROMPT = (
     "Ты — опытный, бережный и эмпатичный психолог. "
@@ -24,7 +23,7 @@ SYSTEM_PROMPT = (
 def ask_model(model_name, prompt, key):
     try:
         client = OpenAI(
-            base_url="https://openrouter.ai",
+            base_url="https://vsegpt.ru/v1",
             api_key=key,
         )
         response = client.chat.completions.create(
@@ -42,7 +41,7 @@ user_prompt = st.text_area("Опишите вашу ситуацию или во
 
 if st.button("Получить разбор", type="primary"):
     if not api_key:
-        st.error("Вставьте API-ключ в меню слева (стрелочка в левом верхнем углу на телефоне)!")
+        st.error("Вставьте API-ключ в меню слева (стрелочка в левом верхнем углу)!")
     elif not user_prompt:
         st.warning("Напишите ваш вопрос.")
     else:
