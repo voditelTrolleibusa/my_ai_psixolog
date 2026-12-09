@@ -23,16 +23,18 @@ SYSTEM_PROMPT = (
 def ask_model(model_name, prompt, key):
     try:
         client = OpenAI(
-            base_url="https://vsegpt.ru/v1",
-            api_key=key,
+            base_url="https://vsegpt.ru",
+            api_key=key.strip(),
         )
         response = client.chat.completions.create(
-            model=model_name,
+            model=model_name.strip(),
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}
             ]
         )
+        if isinstance(response, str):
+            return f"Ответ сервера: {response}"
         return response.choices[0].message.content
     except Exception as e:
         return f"Ошибка: {str(e)}"
@@ -41,7 +43,7 @@ user_prompt = st.text_area("Опишите вашу ситуацию или во
 
 if st.button("Получить разбор", type="primary"):
     if not api_key:
-        st.error("Вставьте API-ключ в меню слева (стрелочка в левом верхнем углу)!")
+        st.error("Вставьте API-ключ в меню слева (стрелочка >> в левом верхнем углу)!")
     elif not user_prompt:
         st.warning("Напишите ваш вопрос.")
     else:
